@@ -1,6 +1,6 @@
 # The Divine Liturgy: spec
 
-Status: approved. All 29 moments are built. Next: online, then reviewed by a priest or cantor.
+Status: approved, built and online. All 29 moments are present. Next: review by a priest or cantor.
 
 ## Problem
 
