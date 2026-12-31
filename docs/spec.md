@@ -1,0 +1,98 @@
+# The Divine Liturgy: spec
+
+Status: plan and stack approved. Designs awaiting approval.
+
+## Problem
+
+People stand through the Liturgy without knowing what is being sung, whispered or carried past
+them. Explanations exist, but they read like manuals.
+
+**Success:** someone says, "I'll never hear the Cherubic Hymn the same way again."
+
+## Users
+
+Curious visitors and ordinary parishioners, reading at home before or after church, on a phone,
+tablet or computer.
+
+## v1 scope
+
+- One long, public, searchable page in English.
+- The Liturgy of St. John Chrysostom on an ordinary Sunday with a priest, deacon and choir, as
+  served in the Orthodox Church of Finland.
+- Every moment, in order. Each has a poetic passage, a short quotation, who is acting, and
+  whether it is aloud or in secret. Facts and history sit behind "Read more".
+- Simultaneous moments are shown as simultaneous.
+- Light moves with the service, from a dark church to gold at communion to daylight.
+- Original line art. No icon photographs.
+- A quiet marker of where you are, and a list of contents to jump from.
+
+## Non-goals
+
+Finnish, readings for each date, audio, accounts, a mode for following along in church,
+analytics.
+
+## Order
+
+Moments in **bold** get the full artistic treatment.
+
+1. Prologue: preparation of the gifts
+2. Liturgy of the Word: **"Blessed is the Kingdom"**, Great Litany, antiphons, "Only-begotten
+   Son", **Little Entrance**, troparia and kontakia, Trisagion, prokeimenon, Epistle, Alleluia,
+   **Gospel**, homily, litanies
+3. Liturgy of the Faithful: **Cherubic Hymn and Great Entrance**, litany, kiss of peace,
+   **Creed**, **"Lift up your hearts"**, "Holy, holy, holy", **Words of Institution and the
+   calling down of the Spirit**, "It is truly meet", **Our Father**, "Holy things for the holy",
+   **Communion**, "We have seen the true light", **dismissal**, cross and blessed bread
+
+## Text and sources
+
+- Quotations: Isabel Hapgood, *Service Book of the Holy Orthodox-Catholic Apostolic
+  (Greco-Russian) Church*, 1906, public domain. Quote briefly; everything else is modern English.
+  Leave out the petitions for the Russian Emperor and Synod.
+- Facts: OrthodoxWiki and Orthodox Field Guide, reworded and credited.
+- ortodoksi.net refuses automated requests, so it has not been consulted.
+
+### To check with a priest or cantor
+
+Hapgood describes Russian practice of 1906. No reliable source for current Finnish parish
+practice was found, so confirm:
+
+- which antiphons are sung on an ordinary Sunday
+- which "secret" prayers are now read aloud, especially in the anaphora
+- when the holy doors and curtain are opened and closed
+- what is said at the Great Entrance, and for whom
+- all poetic passages, for theology
+
+## Key decisions
+
+| Decision | Choice | Why |
+| --- | --- | --- |
+| Backend | None | Nothing is shared or stored |
+| Rendering | Preact, pre-rendered to one HTML file | All text is in the HTML for search |
+| Client script | Very small: position marker and contents | "Read more" uses `<details>` and works without it |
+| Stack | Bun, TypeScript, Preact, plain CSS | Confirmed |
+| Hosting | GitHub Pages | Static |
+| Fonts | Self-hosted Forum, Alegreya, Alegreya Sans | No requests to third parties |
+
+## View: the Liturgy
+
+- **Job:** The reader comes here to go through the Liturgy, moment by moment, and feel what is
+  happening.
+- **Primary action:** none; it is read by scrolling. "Contents" is the one persistent control.
+- **States:** threshold (first screen), quiet moment, key moment, simultaneous moment, "Read
+  more" open, contents open, end of page. There is no empty, loading or error state.
+
+### Deviations from the design guide
+
+The page is meant as a work of art, not a tool, so it uses a display typeface, more type sizes,
+a ground colour for each part of the service, and soft transitions between them. Text never sits
+on a transition, so contrast stays constant. The light does not follow the system's dark mode,
+because it belongs to the story.
+
+## Milestones
+
+1. Cherubic Hymn and Great Entrance, finished and online. *Done when a few parishioners have
+   read it and said whether it moved them.*
+2. The whole order, with every moment present and readable.
+3. The other key moments given their full art and writing.
+4. Review by a priest or cantor; accessibility, speed and search checks.
