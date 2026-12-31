@@ -1,6 +1,7 @@
 # The Divine Liturgy: spec
 
-Status: plan and stack approved. Designs awaiting approval.
+Status: plan and stack approved. First design (drawn church, full-screen colour) rejected;
+second design (illuminated manuscript) awaiting approval.
 
 ## Problem
 
@@ -19,11 +20,13 @@ tablet or computer.
 - One long, public, searchable page in English.
 - The Liturgy of St. John Chrysostom on an ordinary Sunday with a priest, deacon and choir, as
   served in the Orthodox Church of Finland.
-- Every moment, in order. Each has a poetic passage, a short quotation, who is acting, and
+- Every moment, in order. Each has a reverent passage rich in Scripture, a short quotation, who is acting, and
   whether it is aloud or in secret. Facts and history sit behind "Read more".
 - Simultaneous moments are shown as simultaneous.
-- Light moves with the service, from a dark church to gold at communion to daylight.
-- Original line art. No icon photographs.
+- The page looks like an old illuminated service book: vellum, red rubrics, headpieces, initials.
+- The ornament is gilded as the service goes on: ink alone, then red, then blue and green, then
+  gold at communion.
+- Ornament only. No drawn figures and no icon photographs.
 - A quiet marker of where you are, and a list of contents to jump from.
 
 ## Non-goals
@@ -47,8 +50,10 @@ Moments in **bold** get the full artistic treatment.
 ## Text and sources
 
 - Quotations: Isabel Hapgood, *Service Book of the Holy Orthodox-Catholic Apostolic
-  (Greco-Russian) Church*, 1906, public domain. Quote briefly; everything else is modern English.
+  (Greco-Russian) Church*, 1906, public domain. Quote briefly; keep its wording unchanged; everything else is modern English.
   Leave out the petitions for the Russian Emperor and Synod.
+- Scripture: King James Version, checked word for word. The Fathers: public-domain translations
+  (New Advent), quoted briefly.
 - Facts: OrthodoxWiki and Orthodox Field Guide, reworded and credited.
 - ortodoksi.net refuses automated requests, so it has not been consulted.
 
@@ -61,7 +66,7 @@ practice was found, so confirm:
 - which "secret" prayers are now read aloud, especially in the anaphora
 - when the holy doors and curtain are opened and closed
 - what is said at the Great Entrance, and for whom
-- all poetic passages, for theology
+- all written passages and the choice of Scripture, for theology
 
 ## Key decisions
 
@@ -72,7 +77,7 @@ practice was found, so confirm:
 | Client script | Very small: position marker and contents | "Read more" uses `<details>` and works without it |
 | Stack | Bun, TypeScript, Preact, plain CSS | Confirmed |
 | Hosting | GitHub Pages | Static |
-| Fonts | Self-hosted Forum, Alegreya, Alegreya Sans | No requests to third parties |
+| Fonts | Self-hosted EB Garamond | No requests to third parties |
 
 ## View: the Liturgy
 
@@ -82,12 +87,22 @@ practice was found, so confirm:
 - **States:** threshold (first screen), quiet moment, key moment, simultaneous moment, "Read
   more" open, contents open, end of page. There is no empty, loading or error state.
 
+### How the voices are shown
+
+- Red says who is acting. Large text is sung. Ordinary text is aloud. Small italics are in secret.
+- Secret prayers stand in the margin, beside what is sung at the same time, like the notes in a
+  manuscript. On a phone they are set in below the line they accompany.
+
+### Writing voice
+
+Reverent, and rich in Scripture. Open with the passage of Scripture behind the moment, then say
+what is happening now. No jokes, everyday props or clever turns. Isaiah 6 links the Cherubic Hymn
+to communion.
+
 ### Deviations from the design guide
 
-The page is meant as a work of art, not a tool, so it uses a display typeface, more type sizes,
-a ground colour for each part of the service, and soft transitions between them. Text never sits
-on a transition, so contrast stays constant. The light does not follow the system's dark mode,
-because it belongs to the story.
+The page is a work of art, not a tool, so it uses a larger type scale, centred headings within
+ornament, and decoration. It keeps one light palette, because the page is a book.
 
 ## Milestones
 
