@@ -11,11 +11,15 @@ const open = (text: string) => {
 };
 const cite = (s: string) => `<cite>${s}</cite>`;
 const more = (html: string, isOpen = false) => `<details${isOpen ? " open" : ""}><summary>Read more</summary><div>${html}</div></details>`;
+/** Every "Read more" has the same order: where the words come from, how they came into the service, what is done. */
+interface Notes { scripture?: string; history?: string; practice?: string }
+const notes = ({ scripture, history, practice }: Notes, isOpen = false) =>
+	more([["In Scripture", scripture], ["Its history", history], ["What happens", practice]].filter(([, t]) => t).map(([l, t]) => `<p><b>${l}</b> ${t}</p>`).join(""), isOpen);
 const gate = (title: string, what: string) => `<header class="gate"><h2>${title}</h2><p>${what}</p></header>`;
 const quiet = (id: string, title: string, body: string) => `${divider(stage)}<section id="${id}"><h3>${title}</h3>${body}</section>`;
 const toc: [string, [string, string][]][] = [
 	["Before the beginning", [["preparation", "The preparation of the gifts"]]],
-	["The Liturgy of the Word", [["kingdom", "Blessed is the Kingdom"], ["litany", "The Great Litany"], ["antiphons", "The antiphons"], ["little-entrance", "The Little Entrance"]]],
+	["The Liturgy of the Word", [["kingdom", "Blessed is the Kingdom"], ["litany", "The Great Litany"], ["antiphons", "The antiphons"], ["little-entrance", "The Little Entrance"], ["trisagion", "The Trisagion"], ["epistle", "The Epistle"], ["gospel", "The Gospel"]]],
 	["The Liturgy of the Faithful", [["cherubic", "The Cherubic Hymn"], ["great-entrance", "The Great Entrance"], ["spirit", "The calling down of the Spirit"], ["communion", "Communion"]]],
 	["Out into the world", [["dismissal", "The dismissal"]]],
 ];
@@ -28,16 +32,66 @@ ${open(`“He is brought as a lamb to the slaughter,” wrote Isaiah, “and as 
 <p>Centuries later the prophet’s words are still being said, quietly, over a loaf of bread. Behind the icon screen the priest cuts a square from its centre. The Church calls that square the Lamb.</p>
 <p>Around it he lays small pieces: for the Mother of God, for the saints, for the living and the departed, each by name. Before a word is sung, the whole Church is gathered on one plate.</p>
 ${v("Priest, in secret, as he cuts", "secret", "He was led as a sheep to the slaughter. And as a spotless lamb before his shearers is dumb, so opened he not his mouth.")}
-${more("<p>This is the proskomedia. The priest takes portions from five loaves, which recall the five loaves that fed the crowd in the wilderness. The bread left over is blessed and shared after the service as antidoron.</p><p>Wine and a little water are poured into the cup, and both paten and cup are covered with veils until the Great Entrance.</p>")}</section>`),
+${notes({
+	scripture: `The priest’s words are Isaiah’s prophecy of the suffering servant. ${cite("Isaiah 53:7")} John the Baptist gave the prophecy its name when he saw Jesus: “Behold the Lamb of God, which taketh away the sin of the world.” ${cite("John 1:29")}`,
+	history: "At first this was no more than a practical task. In early Constantinople people handed their bread and wine to the deacons as they arrived. The prayers and the order of the pieces grew up around it over the centuries.",
+	practice: "This is the proskomedia, or offering. In the Slavic custom five loaves are used, recalling the five that fed the crowd in the wilderness. Wine and a little water are poured into the cup, and both paten and cup are veiled until the Great Entrance. The bread left over is blessed and shared after the service as antidoron.",
+})}</section>`),
 	part(1, () => `
 <section id="kingdom">${gate("Blessed is the Kingdom", "The beginning of the Liturgy")}
 ${open(`“The time is fulfilled, and the kingdom of God is at hand.” ${cite("Mark 1:15")} Those are the first words Christ preaches in the Gospel of Mark. The first words of the Liturgy answer them.`)}
 ${v("Priest", "aloud", "Blessed is the kingdom of the Father, and of the Son, and of the Holy Spirit, now, and ever, and unto ages of ages.")}
 ${v("Choir", "sung", "Amen.")}
-<p>Nothing has been asked for yet. The Kingdom is named and blessed, and with one word the people consent to enter it.</p></section>
-${quiet("litany", "The Great Litany", `<p>Saint Paul asked that “supplications, prayers, intercessions, and giving of thanks, be made for all men.” ${cite("1 Timothy 2:1")} The deacon does exactly this: for peace, for the city, for good weather and harvests, for travellers, the sick and the captive.</p><p>To each petition the people give the answer that blind Bartimaeus cried from the roadside, “have mercy on me.” ${cite("Mark 10:47")}</p>${v("Choir", "sung", "Lord, have mercy.")}${more("<p>A litany is a chain of short petitions, each answered by the people. This one is called Great because it is the longest and widest. It ends by remembering the Mother of God and all the saints, and by entrusting one another and our whole life to Christ.</p>")}`)}
-${quiet("antiphons", "The antiphons", `<p>The psalms are sung, and then the Beatitudes. Their refrain is the prayer of the thief crucified beside Christ, who asked only to be remembered, and was promised paradise that same day. ${cite("Luke 23:42–43")}</p>${v("Choir", "sung", "In thy Kingdom remember us, O Lord, when thou comest into thy Kingdom.")}${more("<p>There are three antiphons, with short litanies between them. Which texts are sung varies by day and by local custom.</p>")}`)}
-${quiet("little-entrance", "The Little Entrance", `<p>The Gospel book is carried out and in again through the holy doors. We have come, says the Letter to the Hebrews, “unto the city of the living God,” and “to an innumerable company of angels.” ${cite("Hebrews 12:22")} The priest prays that they will come in with us.</p>${v("Priest, in secret", "secret", "Cause that with our entrance may enter also the holy Angels with us serving thee, and with us glorifying thy goodness.")}${more("<p>The entrance happens as the third antiphon ends. The deacon raises the Gospel book and calls out “Wisdom, O believers!”</p>")}`)}`),
+<p>Nothing has been asked for yet. The Kingdom is named and blessed, and with one word the people consent to enter it.</p>
+${notes({
+	scripture: `The kingdom of God is the heart of Christ’s preaching, from its first sentence. ${cite("Mark 1:14–15")} “Amen” is a Hebrew word that has never been translated. It means “truly”, or “so be it”.`,
+	history: "Until at least the eleventh century the bishop entered the church only later, at what is now the Little Entrance. That was once the beginning of the Liturgy, and everything before it was added in front.",
+	practice: "The priest lifts the Gospel book and makes the sign of the cross with it over the altar as he sings the blessing.",
+})}</section>
+${quiet("litany", "The Great Litany", `<p>Saint Paul asked that “supplications, prayers, intercessions, and giving of thanks, be made for all men.” ${cite("1 Timothy 2:1")} The deacon does exactly this: for peace, for the city, for good weather and harvests, for travellers, the sick and the captive.</p><p>To each petition the people give the answer that blind Bartimaeus cried from the roadside, “have mercy on me.” ${cite("Mark 10:47")}</p>${v("Choir", "sung", "Lord, have mercy.")}${notes({
+	scripture: `“Have mercy” runs through the Psalms. ${cite("Psalm 123:3")} In the Gospels it is the cry of the blind, of a mother, and of ten lepers. ${cite("Mark 10:47")} ${cite("Matthew 15:22")} ${cite("Luke 17:13")}`,
+	history: "Around the year 150 Justin Martyr wrote that Christians at the Eucharist prayed for themselves “and for all others in every place.” In the fourth century the pilgrim Egeria heard the people of Jerusalem answer the deacon with Kyrie eleison, “Lord, have mercy.” This litany did not always open the service: the people’s prayers once came after the readings.",
+	practice: "The deacon sings each petition and the people answer. It is also called the Litany of Peace, because its first petitions ask for peace. It ends by remembering the Mother of God and all the saints, and by entrusting one another and our whole life to Christ.",
+})}`)}
+${quiet("antiphons", "The antiphons", `<p>The psalms are sung, and then the Beatitudes. Their refrain is the prayer of the thief crucified beside Christ, who asked only to be remembered, and was promised paradise that same day. ${cite("Luke 23:42–43")}</p>${v("Choir", "sung", "In thy Kingdom remember us, O Lord, when thou comest into thy Kingdom.")}${notes({
+	scripture: `The first two antiphons are commonly “Bless the Lord, O my soul” ${cite("Psalm 103")} and “Praise the Lord, O my soul.” ${cite("Psalm 146")} The third is the Beatitudes, from the Sermon on the Mount, ${cite("Matthew 5:3–12")} with the thief’s prayer as its refrain. ${cite("Luke 23:42")}`,
+	history: "The name comes from the old way of singing them: two choirs, each answering the other. After the second antiphon comes the hymn “Only-begotten Son”, attributed to the Emperor Justinian in the sixth century. It confesses that the one who was crucified is “one of the Holy Trinity.”",
+	practice: "There are short litanies between the antiphons. Psalms and Beatitudes are the Slavic custom. Greek parishes usually sing brief refrains instead, and feasts have antiphons of their own.",
+})}`)}
+${quiet("little-entrance", "The Little Entrance", `<p>The Gospel book is carried out and in again through the holy doors. We have come, says the Letter to the Hebrews, “unto the city of the living God,” and “to an innumerable company of angels.” ${cite("Hebrews 12:22")} The priest prays that they will come in with us.</p>${v("Priest, in secret", "secret", "Cause that with our entrance may enter also the holy Angels with us serving thee, and with us glorifying thy goodness.")}${notes({
+	scripture: `The hymn that follows begins with a psalm: “O come, let us worship and bow down.” ${cite("Psalm 95:6")}`,
+	history: "This was once simply everyone walking in through the door, and the Gospel book being brought from the place where it was kept. As the clergy came to begin the service inside, the entrance became a procession out of the altar and back.",
+	practice: "The deacon raises the Gospel book and calls out “Wisdom, O believers!” Then come the troparia and kontakia, short hymns for the day, the feast and the saints.",
+})}`)}
+<section id="trisagion">${gate("Holy God, Holy Mighty", "The Trisagion, or Thrice-Holy Hymn")}
+${open(`They “rest not day and night, saying, Holy, holy, holy, Lord God Almighty, which was, and is, and is to come.” ${cite("Revelation 4:8")}`)}
+<p>So Saint John heard the living creatures singing around the throne. The Church takes up their threefold “holy” and adds the one thing that angels have no need to say: have mercy upon us.</p>
+<div class="together">
+<p class="v sung"><b>Choir</b> O Holy God, Holy Mighty, Holy Immortal One, have mercy upon us.</p>
+<p class="v secret"><b>Priest, in secret, at the same time</b> O holy God, who restest in the Saints; who art hymned by the Seraphim with a thrice-holy cry, and glorified by the Cherubim, and adored by every heavenly Power.</p>
+</div>
+${notes({
+	scripture: `The threefold “holy” is the song of the seraphim in Isaiah’s vision, ${cite("Isaiah 6:3")} heard again in the Revelation of John. ${cite("Revelation 4:8")}`,
+	history: "This is one of the oldest hymns in the service. The bishops at the Council of Chalcedon cried it out in 451. Tradition says that when an earthquake shook Constantinople, in the days of Patriarch Proclus (434–446), a child was lifted into the air and heard the angels singing these words. When the people sang them, the shaking stopped. Historians are cautious about the story, but not about the age of the hymn.",
+	practice: `It is sung several times over, and many people cross themselves and bow each time. On the great baptismal feasts it gives way to “As many as have been baptized into Christ have put on Christ,” from Saint Paul. ${cite("Galatians 3:27")} It is not the same as the “Holy, holy, holy” sung later, in the prayer over the gifts.`,
+})}</section>
+${quiet("epistle", "The Epistle", `<p>“I charge you by the Lord,” wrote Saint Paul to the Thessalonians, “that this epistle be read unto all the holy brethren.” ${cite("1 Thessalonians 5:27")} It still is. A verse from the Psalms is sung first, the prokeimenon, and then a reader stands among the people and reads from the letters of the apostles or from their Acts.</p>${v("Reader", "aloud", "The Lesson from the Epistle of the holy Apostle.")}<p>When the reading ends, the choir answers with a word from the songs of heaven, ${cite("Revelation 19:1")} to greet the Gospel.</p>${v("Choir", "sung", "Alleluia, alleluia, alleluia.")}${notes({
+	scripture: `The apostles meant their letters to be read aloud in the assembly, and passed on to the next church. ${cite("Colossians 4:16")} “Alleluia” is Hebrew for “praise the Lord”, and is another word that was never translated.`,
+	history: "The pattern of readings came from the synagogue. Around 150 Justin Martyr describes the writings of the apostles or the prophets being read on Sunday “as long as time permits.” The Byzantine Liturgy once had an Old Testament reading too. It had disappeared by the eighth century, and the prokeimenon is what remains of the psalm that was sung beside it.",
+	practice: "The calendar sets the reading, not the priest. On an ordinary Sunday the prokeimenon changes with the tone of the week. The deacon censes the church in preparation for the Gospel.",
+})}`)}
+<section id="gospel">${gate("Let us listen to the Holy Gospel", "The Gospel reading")}
+${open(`Ezra “opened the book in the sight of all the people … and when he opened it, all the people stood up.” ${cite("Nehemiah 8:5")}`)}
+<p>The people stand now as they stood then. A candle is carried before the book. While the Alleluia is sung, the priest has prayed for all who are about to hear it.</p>
+${v("Priest, in secret", "secret", "Illumine our hearts, O God who lovest mankind, with the pure light of thy divine knowledge, and open the eyes of our understanding to the comprehension of the proclamation of thy Gospel.")}
+${v("Priest", "aloud", "Wisdom, O believers! Let us listen to the Holy Gospel.")}
+${v("Choir", "sung", "Glory to thee, O Lord; glory to thee.")}
+<p>The choir does not speak <em>about</em> Christ here, but <em>to</em> him. In the reading of the Gospel he is present and teaching, as he was in the synagogue at Nazareth when he closed the book and said, “This day is this scripture fulfilled in your ears.” ${cite("Luke 4:21")}</p>
+${notes({
+	scripture: `At Nazareth Jesus stood up to read from Isaiah, then sat down and explained it. ${cite("Luke 4:16–21")} A reading followed by a sermon has been the shape of this part of the service ever since. The priest’s prayer asks for what the risen Christ gave his disciples: “Then opened he their understanding, that they might understand the scriptures.” ${cite("Luke 24:45")}`,
+	history: "The year’s cycle of Gospel readings took shape in the early centuries. The book itself soon became an object of honour. It lies on the altar, as a sign that God is present there.",
+	practice: "The deacon chants the Gospel, or the priest if there is no deacon. The same words, “Glory to thee, O Lord,” are sung before and after it. The homily usually follows, and then litanies for the needs of the Church.",
+})}</section>`),
 	part(2, () => `
 <section id="cherubic">${gate("The song of the seraphim", "The Cherubic Hymn")}
 ${open(`Isaiah saw the Lord “sitting upon a throne, high and lifted up,” and the seraphim crying one to another, “Holy, holy, holy, is the Lord of hosts: the whole earth is full of his glory.” ${cite("Isaiah 6:1–3")}`)}
@@ -51,7 +105,11 @@ ${open(`Isaiah saw the Lord “sitting upon a throne, high and lifted up,” and
 <p class="v secret"><b class="vh">Priest, in secret</b> For it is thou who offerest and art offered, who receivest and art thyself received, O Christ our God.</p>
 </div>
 <p>Saint John Chrysostom, whose name this Liturgy bears, asked what a person sees who stands here: “Can you then think that you are still among men, and standing upon the earth?” ${cite("On the Priesthood III.4")}</p>
-${more("<p>The hymn is sung slowly because it covers a good deal of work. While the choir sings, the priest says this prayer, the deacon censes, and both go to the side table where the prepared gifts are waiting.</p><p>It was added to the Liturgy under the Emperor Justinian, in 573 or 574. It breaks off in the middle of its sentence for the Great Entrance, and is finished afterwards.</p>")}</section>
+${notes({
+	scripture: `The hymn joins two visions of the throne of God: Isaiah’s seraphim, ${cite("Isaiah 6:1–3")} and the cherubim on whom the Psalms say that the Lord is enthroned. ${cite("Psalm 99:1")}`,
+	history: "It was brought into the Liturgy under the Emperor Justin II, in 573–574, to be sung while the gifts were carried in. The emperor ordered it to be sung, but nobody knows who wrote it. It breaks off in the middle of its sentence for the Great Entrance, and is finished afterwards.",
+	practice: "The hymn is sung slowly because it covers a good deal of work. While the choir sings, the priest says his prayer, the deacon censes, and both go to the side table where the prepared gifts are waiting.",
+})}</section>
 <section id="great-entrance"><p class="rubric">Here the hymn breaks off, in the middle of its sentence.</p>
 ${gate("The King of glory shall come in", "The Great Entrance")}
 ${open(`“Lift up your heads, O ye gates; and be ye lift up, ye everlasting doors; and the King of glory shall come in.” ${cite("Psalm 24:7")}`)}
@@ -60,7 +118,11 @@ ${v("Priest", "aloud", "All you Orthodox Christians, may the Lord God remember i
 <p>It is the thief’s prayer again, now said over everyone in the church.</p>
 <p class="rubric">The gifts reach the altar, and the hymn is finished.</p>
 ${v("Choir", "sung", "That we may raise on high the King of all, like conqueror on shield and spears, by the Angelic Hosts invisibly up-borne.")}
-${more("<p>The procession leaves by the north door of the icon screen, on the left as you face it, and enters again through the holy doors in the centre. Without a deacon, the priest carries both paten and cup.</p><p>The bread and wine have not yet been consecrated. They are honoured as gifts on their way to being given.</p><p>The shield is a Roman one: soldiers raised a new emperor on a shield so that all could see him. Here the bearers are angels, and they are not seen.</p>", true)}</section>
+${notes({
+	scripture: `The commemoration echoes the thief’s prayer, “Lord, remember me when thou comest into thy kingdom.” ${cite("Luke 23:42")} The hymn’s unseen escort recalls another psalm: “The chariots of God are twenty thousand, even thousands of angels.” ${cite("Psalm 68:17")} The Greek says that the King is escorted by spear-bearers, and that we <em>receive</em> him. The Slavonic says that we <em>raise</em> him up. The shield is the translator’s own picture, from the custom of lifting a new emperor on one.`,
+	history: "Before the Cherubic Hymn was written, Psalm 24 itself was probably sung here. The procession began as an errand. In early Constantinople the deacons went out to a separate building for the bread and wine that people had brought, and carried them to the altar. The meaning grew with time: around the year 400 Theodore of Mopsuestia already saw Christ’s burial in it. The spoken commemorations were added in the Middle Ages.",
+	practice: "The procession leaves by the north door of the icon screen, on the left as you face it, and enters again through the holy doors in the centre. The bread and wine have not yet been consecrated. They are honoured because they have been set apart for God.",
+}, true)}</section>
 <section id="spirit">${gate("Of thine own have we given thee", "The calling down of the Spirit")}
 ${open(`When David had gathered gold and silver for the temple he would never see, he prayed, “All things come of thee, and of thine own have we given thee.” ${cite("1 Chronicles 29:14")}`)}
 <p>The priest makes the king’s prayer his own. The deacon crosses his arms and lifts up the bread and the cup.</p>
@@ -71,7 +133,11 @@ ${v("Priest", "aloud", "Thine own, of thine own, we offer unto thee, in behalf o
 <p class="v secret"><b>Priest, in secret, at the same time</b> And we beseech and implore thee, and offer our supplications unto thee, that thou wilt send thy Holy Spirit upon us, and upon these Gifts here spread forth.</p>
 <p class="v sung"><b class="vh">Choir</b> and we pray unto thee, O our God.</p>
 </div>
-${more("<p>This prayer is the epiclesis, the calling down of the Holy Spirit. The Church teaches that the bread and wine truly become the body and blood of Christ, but has never settled on a formula to explain how.</p><p>In some parishes the prayer is now said aloud.</p>")}</section>`),
+${notes({
+	scripture: `The words of offering are close to King David’s. ${cite("1 Chronicles 29:14")} They are spoken just after the priest has recalled the Last Supper, the cross, the tomb and the resurrection.`,
+	history: "This prayer is the epiclesis, the calling down of the Holy Spirit. In the fourth century Cyril of Jerusalem already explained it to the newly baptized: after the hymn of the seraphim, God is asked “to send forth His Holy Spirit upon the gifts,” for whatever the Spirit touches “is surely sanctified and changed.”",
+	practice: "The Church teaches that the bread and wine truly become the body and blood of Christ, but has never settled on a formula to explain how. In some parishes the prayer is now said aloud.",
+})}</section>`),
 	part(3, () => `
 <section id="communion">${gate("The coal from the altar", "Communion")}
 ${open(`Then one of the seraphim flew to Isaiah, “having a live coal in his hand, which he had taken with the tongs from off the altar.” He laid it on the prophet’s mouth, and said, “Lo, this hath touched thy lips; and thine iniquity is taken away.” ${cite("Isaiah 6:6–7")}`)}
@@ -81,12 +147,21 @@ ${v("Within the altar", "secret", "Lo, this hath touched thy lips, and shall tak
 ${v("Deacon", "aloud", "In the fear of God and with faith draw near.")}
 <p>They come one by one, their arms crossed on their breasts, and each is called by name. “Fear not,” God says through Isaiah, “I have called thee by thy name; thou art mine.” ${cite("Isaiah 43:1")}</p>
 ${v("Choir", "sung", "Receive ye the Body of Christ; taste ye of the Fountain of Life.")}
-${more("<p>Communion is given from a single cup, bread and wine together, on a spoon. It is received by Orthodox Christians who have prepared for it. Visitors are welcome to stay, watch and pray.</p>")}</section>
+${notes({
+	scripture: `“O taste and see that the Lord is good” ${cite("Psalm 34:8")} was sung at communion in fourth-century Jerusalem. The choir’s “taste ye of the Fountain of Life” echoes it.`,
+	history: "Cyril of Jerusalem describes people coming forward to that psalm, and receiving the bread in their hands. The spoon is first mentioned in 861, and lets the body and blood be given together.",
+	practice: "Communion is given from a single cup, bread and wine together. It is received by Orthodox Christians who have prepared for it. Visitors are welcome to stay, watch and pray.",
+})}</section>
 <section id="dismissal">${gate("Depart in peace", "The dismissal")}
 ${open(`“Lord, now lettest thou thy servant depart in peace, according to thy word: for mine eyes have seen thy salvation.” ${cite("Luke 2:29–30")}`)}
 <p>Old Simeon said this with the child in his arms. We have received the same Lord, and we are sent out with the same peace.</p>
 ${v("Priest", "aloud", "Let us depart in peace.")}
-${v("Choir", "sung", "In the Name of the Lord.")}</section>`),
+${v("Choir", "sung", "In the Name of the Lord.")}
+${notes({
+	scripture: `At Emmaus two disciples knew the risen Christ “in breaking of bread,” ${cite("Luke 24:35")} and at once got up and went back to tell the others. The dismissal sends us out in the same way.`,
+	history: "The prayer that follows is said by the priest among the people. It is already found in the oldest surviving Byzantine service book, the Barberini manuscript.",
+	practice: "After the final blessing the people come forward to kiss the cross and receive blessed bread. This bread is not communion.",
+})}</section>`),
 ].join("\n");
 
 const html = `<!DOCTYPE html>
@@ -162,6 +237,7 @@ summary { display: inline-flex; align-items: center; min-height: 2.75rem; cursor
 summary::-webkit-details-marker { display: none; }
 summary:hover { text-decoration-thickness: 2px; }
 details > div { padding: var(--space-2) 0 0 var(--space-5); border-left: 1px solid var(--rule); font-size: 1.1875rem; line-height: 1.5; }
+details p b { display: block; font-weight: 400; font-size: var(--text-small); color: var(--red); }
 details p + p { margin-top: var(--space-3); }
 
 .end { padding: var(--space-8) 0 8rem; font-size: var(--text-small); color: var(--ink-soft); }
@@ -186,8 +262,7 @@ button:hover { text-decoration-thickness: 2px; }
 /* Room for a margin: secret prayers move into it, beside what is sung. */
 @media (min-width: 48rem) {
 	:root { --margin: 13rem; --between: 2rem; }
-	main { width: min(100% - 4rem, calc(var(--main) + var(--between) + var(--margin))); margin-inline: auto; position: relative; }
-	main::before { content: ""; position: absolute; top: 100svh; bottom: 0; left: -1rem; right: calc(var(--margin) + var(--between) / 2); border-inline: 1px solid var(--rule); pointer-events: none; }
+	main { width: min(100% - 4rem, calc(var(--main) + var(--between) + var(--margin))); margin-inline: auto; }
 	.leaf { width: auto; margin-right: calc(var(--margin) + var(--between)); }
 	.opening { margin-right: 0; }
 	.secret { float: right; clear: right; width: var(--margin); margin: 0 calc(-1 * (var(--margin) + var(--between))) var(--space-5) 0; padding: 0; border: 0; font-size: 1.125rem; }
@@ -218,7 +293,7 @@ button:hover { text-decoration-thickness: 2px; }
 </div>
 ${body.replaceAll('class="part ', 'class="leaf part ')}
 <footer class="end leaf">${(stage = 3, divider(3))}
-	<p>Quotations from the Liturgy are from Isabel Hapgood’s <cite style="font-style:italic;white-space:normal">Service Book of the Holy Orthodox-Catholic Apostolic Church</cite>, 1906. Scripture is from the King James Version. Facts draw on <a href="https://orthodoxwiki.org/Divine_Liturgy">OrthodoxWiki</a> and <a href="https://orthodoxfieldguide.com/">A Field Guide to the Orthodox Church</a>, and the words of Saint John Chrysostom on <a href="https://www.newadvent.org/fathers/19223.htm">New Advent</a>.</p>
+	<p>Quotations from the Liturgy are from Isabel Hapgood’s <cite style="font-style:italic;white-space:normal">Service Book of the Holy Orthodox-Catholic Apostolic Church</cite>, 1906. Scripture is from the King James Version. Facts draw on <a href="https://orthodoxwiki.org/Divine_Liturgy">OrthodoxWiki</a> and <a href="https://orthodoxfieldguide.com/">A Field Guide to the Orthodox Church</a>, and the Church Fathers and Catholic Encyclopedia on <a href="https://www.newadvent.org/">New Advent</a>.</p>
 	<p>Customs differ from parish to parish. If yours does it another way, trust your parish.</p>
 </footer>
 </main>

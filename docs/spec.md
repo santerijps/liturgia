@@ -40,7 +40,7 @@ Moments in **bold** get the full artistic treatment.
 
 1. Prologue: preparation of the gifts
 2. Liturgy of the Word: **"Blessed is the Kingdom"**, Great Litany, antiphons, "Only-begotten
-   Son", **Little Entrance**, troparia and kontakia, Trisagion, prokeimenon, Epistle, Alleluia,
+   Son", Little Entrance, troparia and kontakia, **Trisagion**, prokeimenon, Epistle, Alleluia,
    **Gospel**, homily, litanies
 3. Liturgy of the Faithful: **Cherubic Hymn and Great Entrance**, litany, kiss of peace,
    **Creed**, **"Lift up your hearts"**, "Holy, holy, holy", **Words of Institution and the
@@ -54,6 +54,9 @@ Moments in **bold** get the full artistic treatment.
   Leave out the petitions for the Russian Emperor and Synod.
 - Scripture: King James Version, checked word for word. The Fathers: public-domain translations
   (New Advent), quoted briefly.
+- Every "Read more" on a prayer or hymn has the same notes: In Scripture, Its history, What happens.
+  Check history against two sources where possible: OrthodoxWiki credits the Cherubic Hymn to
+  Justinian, but its date (573–574) falls under Justin II.
 - Facts: OrthodoxWiki and Orthodox Field Guide, reworded and credited.
 - ortodoksi.net refuses automated requests, so it has not been consulted.
 
