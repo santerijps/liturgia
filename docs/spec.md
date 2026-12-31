@@ -1,7 +1,6 @@
 # The Divine Liturgy: spec
 
-Status: plan and stack approved. First design (drawn church, full-screen colour) rejected;
-second design (illuminated manuscript) awaiting approval.
+Status: approved. All 29 moments are built. Next: online, then reviewed by a priest or cantor.
 
 ## Problem
 
@@ -49,8 +48,8 @@ Moments in **bold** get the full artistic treatment.
 
 ## Text and sources
 
-- Quotations: Isabel Hapgood, *Service Book of the Holy Orthodox-Catholic Apostolic
-  (Greco-Russian) Church*, 1906, public domain. Quote briefly; keep its wording unchanged; everything else is modern English.
+- Quotations: Isabel Hapgood, _Service Book of the Holy Orthodox-Catholic Apostolic
+  (Greco-Russian) Church_, 1906, public domain. Quote briefly; keep its wording unchanged; everything else is modern English.
   Leave out the petitions for the Russian Emperor and Synod.
 - Scripture: King James Version, checked word for word. The Fathers: public-domain translations
   (New Advent), quoted briefly.
@@ -67,20 +66,22 @@ practice was found, so confirm:
 
 - which antiphons are sung on an ordinary Sunday
 - which "secret" prayers are now read aloud, especially in the anaphora
+- whether the Litany of the Catechumens is said, and where the homily is given
+- whether the people sing the Creed and the Lord’s Prayer together
 - when the holy doors and curtain are opened and closed
 - what is said at the Great Entrance, and for whom
 - all written passages and the choice of Scripture, for theology
 
 ## Key decisions
 
-| Decision | Choice | Why |
-| --- | --- | --- |
-| Backend | None | Nothing is shared or stored |
-| Rendering | Preact, pre-rendered to one HTML file | All text is in the HTML for search |
+| Decision      | Choice                                   | Why                                               |
+| ------------- | ---------------------------------------- | ------------------------------------------------- |
+| Backend       | None                                     | Nothing is shared or stored                       |
+| Rendering     | Preact, pre-rendered to one HTML file    | All text is in the HTML for search                |
 | Client script | Very small: position marker and contents | "Read more" uses `<details>` and works without it |
-| Stack | Bun, TypeScript, Preact, plain CSS | Confirmed |
-| Hosting | GitHub Pages | Static |
-| Fonts | Self-hosted EB Garamond | No requests to third parties |
+| Stack         | Bun, TypeScript, Preact, plain CSS       | Confirmed                                         |
+| Hosting       | GitHub Pages                             | Static                                            |
+| Fonts         | Self-hosted EB Garamond                  | No requests to third parties                      |
 
 ## View: the Liturgy
 
@@ -109,8 +110,8 @@ ornament, and decoration. It keeps one light palette, because the page is a book
 
 ## Milestones
 
-1. Cherubic Hymn and Great Entrance, finished and online. *Done when a few parishioners have
-   read it and said whether it moved them.*
-2. The whole order, with every moment present and readable.
-3. The other key moments given their full art and writing.
-4. Review by a priest or cantor; accessibility, speed and search checks.
+1. ~~Cherubic Hymn and Great Entrance, finished.~~ Built.
+2. ~~The whole order, with every moment present and readable.~~ Built.
+3. ~~The other key moments given their full art and writing.~~ Built.
+4. Online. _Done when a few parishioners have read it and said whether it moved them._
+5. Review by a priest or cantor.

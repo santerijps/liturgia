@@ -1,68 +1,184 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Liturgy page design</title>
-<meta name="claude:search" content="Design review page for a website about the Orthodox Divine Liturgy. Shows the long scrolling page at phone, tablet or computer width, with links that jump to each kind of moment.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>
-* { box-sizing: border-box; min-width: 0; }
-html, body { height: 100%; }
-body { margin: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #fbf6ea; color: #2a1d15; font: 400 1rem/1.4 "Gill Sans", system-ui, sans-serif; color-scheme: light; }
-header { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; padding: .5rem 1rem; }
-h1 { font-size: 1rem; margin: 0; }
-fieldset { display: flex; border: 0; margin: 0; padding: 0; gap: .25rem; }
-label { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .75rem; border-radius: .5rem; cursor: pointer; }
-label:has(:checked) { background: #2a1d15; color: #fbf6ea; }
-label:has(:focus-visible), select:focus-visible, a:focus-visible { outline: 3px solid #a4261c; outline-offset: 2px; }
-input { position: absolute; opacity: 0; }
-select { min-height: 2.75rem; max-width: 100%; padding: 0 .75rem; font: inherit; color: inherit; background: #fbf6ea; border: 1px solid #8a7360; border-radius: .5rem; }
-a { color: inherit; }
-main { background: #d9cdb9; overflow: hidden; display: grid; justify-content: center; }
-iframe { border: 0; background: #1b1118; transform-origin: top left; }
-.vh { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-</style>
-</head>
-<body>
-<header>
-	<h1>Liturgy page design</h1>
-	<fieldset><legend class="vh">Screen</legend>
-		<label><input type="radio" name="w" id="w-phone" value="390">Phone</label>
-		<label><input type="radio" name="w" id="w-tablet" value="820">Tablet</label>
-		<label><input type="radio" name="w" id="w-computer" value="1440" checked>Computer</label>
-	</fieldset>
-	<select id="jump" aria-label="Jump to">
-		<option value="top">First screen</option>
-		<option value="litany">Quiet moments</option>
-		<option value="trisagion">Trisagion</option>
-		<option value="epistle">Epistle and Gospel</option>
-		<option value="cherubic">Cherubic Hymn, two voices at once</option>
-		<option value="great-entrance">Great Entrance, “Read more” open</option>
-		<option value="spirit">Calling down of the Spirit</option>
-		<option value="communion">Communion</option>
-		<option value="dismissal">The end</option>
-	</select>
-	<a href="liturgy.html">Open the page alone</a>
-</header>
-<main><iframe title="The design" src="liturgy.html"></iframe></main>
-<script>
-{
-	const frame = document.querySelector("iframe"), main = document.querySelector("main"), jump = document.querySelector("#jump");
-	const fit = () => {
-		const w = Number(document.querySelector("[name=w]:checked").value);
-		const k = Math.min(1, main.clientWidth / w);
-		frame.style.width = `${w}px`;
-		frame.style.height = `${main.clientHeight / k}px`;
-		frame.style.transform = `scale(${k})`;
-		main.style.gridTemplateColumns = `${w * k}px`;
-	};
-	const go = () => { frame.src = `liturgy.html#${jump.value}`; };
-	for (const r of document.querySelectorAll("[name=w]")) r.addEventListener("change", () => { fit(); go(); });
-	jump.addEventListener("change", go);
-	addEventListener("resize", fit);
-	fit();
-}
-</script>
-</body>
+	<head>
+		<meta charset="utf-8" />
+		<title>Liturgy page design</title>
+		<meta
+			name="claude:search"
+			content="Design review page for a website about the Orthodox Divine Liturgy. Shows the long scrolling page at phone, tablet or computer width, with links that jump to each kind of moment."
+		/>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+		<style>
+			* {
+				box-sizing: border-box;
+				min-width: 0;
+			}
+			html,
+			body {
+				height: 100%;
+			}
+			body {
+				margin: 0;
+				display: grid;
+				grid-template-rows: auto minmax(0, 1fr);
+				background: #fbf6ea;
+				color: #2a1d15;
+				font:
+					400 1rem/1.4 "Gill Sans",
+					system-ui,
+					sans-serif;
+				color-scheme: light;
+			}
+			header {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem 1rem;
+				align-items: center;
+				padding: 0.5rem 1rem;
+			}
+			h1 {
+				font-size: 1rem;
+				margin: 0;
+			}
+			fieldset {
+				display: flex;
+				border: 0;
+				margin: 0;
+				padding: 0;
+				gap: 0.25rem;
+			}
+			label {
+				display: flex;
+				align-items: center;
+				min-height: 2.75rem;
+				padding: 0 0.75rem;
+				border-radius: 0.5rem;
+				cursor: pointer;
+			}
+			label:has(:checked) {
+				background: #2a1d15;
+				color: #fbf6ea;
+			}
+			label:has(:focus-visible),
+			select:focus-visible,
+			a:focus-visible {
+				outline: 3px solid #a4261c;
+				outline-offset: 2px;
+			}
+			input {
+				position: absolute;
+				opacity: 0;
+			}
+			select {
+				min-height: 2.75rem;
+				max-width: 100%;
+				padding: 0 0.75rem;
+				font: inherit;
+				color: inherit;
+				background: #fbf6ea;
+				border: 1px solid #8a7360;
+				border-radius: 0.5rem;
+			}
+			a {
+				color: inherit;
+			}
+			main {
+				background: #d9cdb9;
+				overflow: hidden;
+				display: grid;
+				justify-content: center;
+			}
+			iframe {
+				border: 0;
+				background: #1b1118;
+				transform-origin: top left;
+			}
+			.vh {
+				position: absolute;
+				clip-path: inset(50%);
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<h1>Liturgy page design</h1>
+			<fieldset>
+				<legend class="vh">Screen</legend>
+				<label
+					><input
+						type="radio"
+						name="w"
+						id="w-phone"
+						value="390"
+					/>Phone</label
+				>
+				<label
+					><input
+						type="radio"
+						name="w"
+						id="w-tablet"
+						value="820"
+					/>Tablet</label
+				>
+				<label
+					><input
+						type="radio"
+						name="w"
+						id="w-computer"
+						value="1440"
+						checked
+					/>Computer</label
+				>
+			</fieldset>
+			<select id="jump" aria-label="Jump to">
+				<option value="top">First screen</option>
+				<option value="litany">Quiet moments</option>
+				<option value="trisagion">Trisagion</option>
+				<option value="epistle">Epistle and Gospel</option>
+				<option value="cherubic">
+					Cherubic Hymn, two voices at once
+				</option>
+				<option value="great-entrance">
+					Great Entrance, “Read more” open
+				</option>
+				<option value="spirit">Calling down of the Spirit</option>
+				<option value="communion">Communion</option>
+				<option value="dismissal">The end</option>
+			</select>
+			<a href="liturgy.html">Open the page alone</a>
+		</header>
+		<main><iframe title="The design" src="liturgy.html"></iframe></main>
+		<script>
+			{
+				const frame = document.querySelector("iframe"),
+					main = document.querySelector("main"),
+					jump = document.querySelector("#jump");
+				const fit = () => {
+					const w = Number(
+						document.querySelector("[name=w]:checked").value,
+					);
+					const k = Math.min(1, main.clientWidth / w);
+					frame.style.width = `${w}px`;
+					frame.style.height = `${main.clientHeight / k}px`;
+					frame.style.transform = `scale(${k})`;
+					main.style.gridTemplateColumns = `${w * k}px`;
+				};
+				const go = () => {
+					frame.src = `liturgy.html#${jump.value}`;
+				};
+				for (const r of document.querySelectorAll("[name=w]"))
+					r.addEventListener("change", () => {
+						fit();
+						go();
+					});
+				jump.addEventListener("change", go);
+				addEventListener("resize", fit);
+				fit();
+			}
+		</script>
+	</body>
 </html>
