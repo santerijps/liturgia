@@ -407,6 +407,16 @@ button {
 		margin-inline: 0 calc(var(--width-margin) + var(--width-gap));
 	}
 
+	/* The footer is outside main, so it lines itself up with the text column. */
+	footer.leaf {
+		width: min(
+			100% - 4rem,
+			calc(var(--width-text) + var(--width-gap) + var(--width-margin))
+		);
+		margin-inline: auto;
+		padding-inline-end: calc(var(--width-margin) + var(--width-gap));
+	}
+
 	.opening {
 		margin-inline: 0;
 	}

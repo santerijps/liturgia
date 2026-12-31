@@ -27,7 +27,7 @@ once, and reload after anything that should be saved.
 
 1. Open the page. **Expect:** the framed title, then a key to the three kinds of text.
 2. Scroll to the end. **Expect:** 29 moments in the order of the Contents. The ornament goes from
-   ink, to red, to blue and green, to gold. The bar at the bottom names the current moment.
+   ink, to red, to blue and green, to gold. The bar at the bottom names the current moment. The footer lines up with the text above it.
 
 ### Read more
 

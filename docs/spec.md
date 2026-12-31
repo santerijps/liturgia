@@ -113,5 +113,5 @@ ornament, and decoration. It keeps one light palette, because the page is a book
 1. ~~Cherubic Hymn and Great Entrance, finished.~~ Built.
 2. ~~The whole order, with every moment present and readable.~~ Built.
 3. ~~The other key moments given their full art and writing.~~ Built.
-4. Online. _Done when a few parishioners have read it and said whether it moved them._
+4. ~~Online~~ at https://santerijps.github.io/liturgia/. _Done when a few parishioners have read it and said whether it moved them._
 5. Review by a priest or cantor.
